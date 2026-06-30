@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estratégia de Tráfego · Natália Marques Advocacia Previdenciária — Pongui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400;500;600&family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0908;
+    --bg-2: #13110f;
+    --bg-card: #1a1714;
+    --bg-elevate: #211d18;
+    --ink: #f5f1ea;
+    --ink-soft: #a8a096;
+    --ink-dim: #6b6459;
+    --orange: #ff8a3d;
+    --orange-deep: #e56a1f;
+    --orange-soft: rgba(255,138,61,0.12);
+    --orange-glow: rgba(255,138,61,0.25);
+    --green: #86c94a;
+    --green-deep: #5ea82a;
+    --green-soft: rgba(134,201,74,0.12);
+    --red-warn: #d94f3f;
+    --rule: rgba(245,241,234,0.08);
+    --rule-strong: rgba(245,241,234,0.16);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 100;
+    mix-blend-mode: overlay;
+  }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  .container-narrow { max-width: 920px; margin: 0 auto; padding: 0 40px; }
+  @media (max-width: 768px) { .container, .container-narrow { padding: 0 24px; } }
+
+  /* NAV */
+  .topnav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    padding: 16px 0;
+    background: rgba(10,9,8,0.72);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topnav-inner {
+    max-width: 1240px; margin: 0 auto; padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .brand {
+    font-family: var(--sans); font-weight: 800; font-size: 21px;
+    letter-spacing: -0.04em; color: var(--ink);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-dot { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; box-shadow: 0 0 14px var(--orange-glow); }
+  .nav-tag { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.15em; }
+  @media (max-width: 640px) { .nav-tag { display: none; } .topnav-inner { padding: 0 24px; } }
+
+  /* HERO */
+  .hero { min-height: 100vh; padding: 150px 0 90px; position: relative; display: flex; align-items: center; overflow: hidden; }
+  .hero-glow {
+    position: absolute; top: -10%; right: -10%; width: 60vw; height: 60vw;
+    background: radial-gradient(circle, var(--orange-soft) 0%, transparent 60%);
+    filter: blur(40px); pointer-events: none; z-index: 0;
+  }
+  .hero-glow-2 {
+    position: absolute; bottom: -20%; left: -10%; width: 50vw; height: 50vw;
+    background: radial-gradient(circle, var(--green-soft) 0%, transparent 60%);
+    filter: blur(50px); pointer-events: none; z-index: 0;
+  }
+  .hero-inner { position: relative; z-index: 1; width: 100%; }
+  .hero-kicker {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 28px; display: flex; align-items: center; gap: 14px;
+  }
+  .hero-kicker::before { content: ''; width: 40px; height: 1px; background: var(--orange); display: inline-block; }
+  h1.hero-title {
+    font-family: var(--serif); font-weight: 300;
+    font-size: clamp(44px, 7vw, 92px); line-height: 1.02; letter-spacing: -0.038em;
+    color: var(--ink); margin-bottom: 30px;
+  }
+  h1.hero-title em { font-style: italic; color: var(--orange); }
+  .hero-sub { font-size: clamp(16px, 2vw, 21px); color: var(--ink-soft); max-width: 660px; font-weight: 300; line-height: 1.6; }
+  .hero-meta {
+    margin-top: 52px; display: flex; flex-wrap: wrap; gap: 0;
+    border-top: 1px solid var(--rule); padding-top: 30px;
+  }
+  .hero-meta-item { padding-right: 44px; margin-right: 44px; border-right: 1px solid var(--rule); }
+  .hero-meta-item:last-child { border-right: none; }
+  .hero-meta-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px; }
+  .hero-meta-val { font-family: var(--serif); font-size: 19px; color: var(--ink); }
+  @media (max-width: 640px) {
+    .hero-meta-item { padding-right: 0; margin-right: 0; border-right: none; width: 50%; margin-bottom: 22px; }
+  }
+
+  /* SECTIONS */
+  section.block { padding: 100px 0; position: relative; }
+  section.alt { background: var(--bg-2); }
+  .sec-num {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 22px; display: flex; align-items: center; gap: 12px;
+  }
+  .sec-num::before { content: ''; width: 26px; height: 1px; background: var(--orange); }
+  h2.sec-title {
+    font-family: var(--serif); font-weight: 300;
+    font-size: clamp(32px, 4.6vw, 58px); line-height: 1.08; letter-spacing: -0.028em;
+    color: var(--ink); margin-bottom: 26px; max-width: 940px;
+  }
+  h2.sec-title em { font-style: italic; color: var(--orange); }
+  .sec-lead { font-size: clamp(16px, 1.8vw, 19px); color: var(--ink-soft); max-width: 760px; line-height: 1.62; margin-bottom: 50px; }
+  .sec-lead strong { color: var(--ink); font-weight: 500; }
+
+  /* DIAGNÓSTICO CARDS */
+  .diag-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  @media (max-width: 760px) { .diag-grid { grid-template-columns: 1fr; } }
+  .diag-card {
+    background: var(--bg-card); border: 1px solid var(--rule); border-radius: 4px;
+    padding: 34px 32px; position: relative;
+  }
+  .diag-quote {
+    font-family: var(--serif); font-style: italic; font-weight: 300;
+    font-size: clamp(19px, 2.2vw, 25px); line-height: 1.35; color: var(--ink);
+    border-left: 2px solid var(--orange); padding-left: 20px; margin-bottom: 18px;
+  }
+  .diag-note { font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; }
+  .diag-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 16px; }
+
+  /* TABLE */
+  .ptable { width: 100%; border-collapse: collapse; margin: 14px 0 8px; font-size: 15px; }
+  .ptable th {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-dim); text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--rule-strong); font-weight: 500;
+  }
+  .ptable td { padding: 15px 16px; border-bottom: 1px solid var(--rule); color: var(--ink-soft); vertical-align: top; }
+  .ptable td.city { color: var(--ink); font-weight: 500; font-family: var(--serif); font-size: 16.5px; }
+  .ptable tr:hover td { background: rgba(255,138,61,0.03); }
+  .ptable .num { font-family: var(--mono); color: var(--ink); font-size: 14px; }
+  .heat { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; }
+  .heat-hi { background: var(--orange-soft); color: var(--orange); }
+  .heat-mid { background: rgba(134,201,74,0.10); color: var(--green); }
+  .heat-base { background: rgba(245,241,234,0.06); color: var(--ink-soft); }
+  .table-wrap { overflow-x: auto; }
+
+  /* INSIGHT CARDS */
+  .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+  @media (max-width: 860px) { .insight-grid { grid-template-columns: 1fr; } }
+  .insight {
+    background: var(--bg-card); border: 1px solid var(--rule); border-radius: 4px; padding: 30px 26px;
+  }
+  .insight-icon { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; color: var(--orange); margin-bottom: 16px; text-transform: uppercase; }
+  .insight h4 { font-family: var(--serif); font-weight: 400; font-size: 22px; color: var(--ink); margin-bottom: 12px; line-height: 1.2; }
+  .insight p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; }
+  .insight .big { font-family: var(--serif); font-size: 40px; color: var(--orange); line-height: 1; display: block; margin-bottom: 6px; }
+  .insight .big.green { color: var(--green); }
+
+  /* PLATFORM COMPARE */
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 16px; }
+  @media (max-width: 760px) { .vs-grid { grid-template-columns: 1fr; } }
+  .vs-card { border-radius: 4px; padding: 34px 30px; border: 1px solid var(--rule); position: relative; }
+  .vs-card.win { background: linear-gradient(160deg, rgba(255,138,61,0.07), var(--bg-card)); border-color: rgba(255,138,61,0.3); }
+  .vs-card.lose { background: var(--bg-card); opacity: 0.92; }
+  .vs-badge { position: absolute; top: -11px; left: 30px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; background: var(--orange); color: var(--bg); padding: 5px 12px; border-radius: 3px; font-weight: 600; }
+  .vs-head { font-family: var(--serif); font-size: 27px; color: var(--ink); margin-bottom: 6px; }
+  .vs-tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 22px; }
+  .vs-list { list-style: none; }
+  .vs-list li { font-size: 14.5px; color: var(--ink-soft); padding: 9px 0 9px 26px; position: relative; line-height: 1.5; border-bottom: 1px solid var(--rule); }
+  .vs-list li:last-child { border-bottom: none; }
+  .vs-list li::before { content: ''; position: absolute; left: 0; top: 16px; width: 10px; height: 10px; border-radius: 2px; }
+  .vs-card.win .vs-list li::before { background: var(--green); }
+  .vs-card.lose .vs-list li::before { background: var(--ink-dim); }
+
+  /* PRODUCT (plano A / nicho) */
+  .prod-card {
+    background: var(--bg-card); border: 1px solid var(--rule); border-radius: 4px; padding: 0; overflow: hidden;
+  }
+  .prod-head { padding: 34px 34px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+  .prod-head.anchor { background: linear-gradient(160deg, rgba(255,138,61,0.08), transparent); }
+  .prod-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 4px 11px; border-radius: 3px; background: var(--orange); color: var(--bg); font-weight: 600; display: inline-block; margin-bottom: 18px; }
+  .prod-name { font-family: var(--serif); font-size: clamp(26px,3vw,36px); color: var(--ink); line-height: 1.1; margin-bottom: 8px; }
+  .prod-name em { font-style: italic; color: var(--orange); }
+  .prod-sub { font-size: 15px; color: var(--ink-soft); }
+  .prod-body { padding: 30px 34px 36px; }
+  .prod-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 30px; }
+  @media (max-width:640px){ .prod-row { grid-template-columns: 1fr; gap: 10px; } }
+  .prod-stat { border: 1px solid var(--rule); border-radius: 4px; padding: 18px; }
+  .prod-stat .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px; }
+  .prod-stat .v { font-family: var(--serif); font-size: 24px; color: var(--ink); }
+  .prod-stat .v.org { color: var(--orange); }
+  .prod-stat .v.grn { color: var(--green); }
+  .seg-list { list-style: none; margin-top: 8px; }
+  .seg-list > li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .seg-list > li:last-child { border-bottom: none; }
+  .seg-list h5 { font-family: var(--sans); font-weight: 600; font-size: 15.5px; color: var(--ink); margin-bottom: 5px; display: flex; align-items: center; gap: 10px; }
+  .seg-list h5 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); flex: none; }
+  .seg-list h5 .dot.green { background: var(--green); }
+  .seg-list p { font-size: 14px; color: var(--ink-soft); line-height: 1.5; padding-left: 17px; }
+  .highlight-box {
+    background: linear-gradient(160deg, rgba(134,201,74,0.08), transparent);
+    border: 1px solid rgba(134,201,74,0.25); border-radius: 4px; padding: 26px 28px; margin-top: 30px;
+  }
+  .highlight-box .hb-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+  .highlight-box h4 { font-family: var(--serif); font-size: 22px; color: var(--ink); margin-bottom: 10px; line-height: 1.2; }
+  .highlight-box p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.58; }
+  .highlight-box p + p { margin-top: 12px; }
+
+  /* CALCULATOR */
+  .calc { background: var(--bg-card); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 40px; margin-top: 16px; }
+  @media (max-width: 640px){ .calc { padding: 26px 20px; } }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+  @media (max-width: 860px){ .calc-grid { grid-template-columns: 1fr; gap: 36px; } }
+  .calc-controls { }
+  .calc-field { margin-bottom: 32px; }
+  .calc-field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .calc-field label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+  .calc-field .cval { font-family: var(--serif); font-size: 22px; color: var(--orange); }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 4px; background: var(--bg-elevate); outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--orange); cursor: pointer; box-shadow: 0 0 0 4px rgba(255,138,61,0.18), 0 2px 8px rgba(0,0,0,0.5); transition: transform .15s; }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+  input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: none; border-radius: 50%; background: var(--orange); cursor: pointer; box-shadow: 0 0 0 4px rgba(255,138,61,0.18); }
+  .calc-hint { font-size: 12.5px; color: var(--ink-dim); margin-top: 9px; line-height: 1.4; }
+  .calc-out { display: flex; flex-direction: column; justify-content: center; gap: 0; }
+  .calc-out-row { display: flex; justify-content: space-between; align-items: baseline; padding: 17px 0; border-bottom: 1px solid var(--rule); }
+  .calc-out-row:last-child { border-bottom: none; }
+  .calc-out-row .ck { font-size: 14.5px; color: var(--ink-soft); }
+  .calc-out-row .cv { font-family: var(--serif); font-size: 26px; color: var(--ink); }
+  .calc-out-row.hero-row .cv { font-size: 40px; color: var(--green); }
+  .calc-out-row.hero-row .ck { color: var(--ink); font-weight: 500; }
+  .calc-out-row .cv.org { color: var(--orange); }
+  .calc-disclaimer { font-size: 12px; color: var(--ink-dim); margin-top: 24px; line-height: 1.5; font-style: italic; }
+
+  /* CREATIVES */
+  .crv-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; margin-top: 10px; }
+  @media (max-width: 860px){ .crv-grid { grid-template-columns: 1fr; gap: 30px; } }
+  .crv-number { font-family: var(--serif); font-size: clamp(80px, 14vw, 150px); line-height: 0.9; color: var(--orange); letter-spacing: -0.04em; }
+  .crv-number small { display: block; font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-top: 10px; }
+  .crv-reasons { list-style: none; }
+  .crv-reasons li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .crv-reasons li:last-child { border-bottom: none; }
+  .crv-reasons h5 { font-family: var(--sans); font-weight: 600; font-size: 15.5px; color: var(--ink); margin-bottom: 5px; }
+  .crv-reasons p { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+  .fmt-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .fmt-tags span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; padding: 7px 13px; border: 1px solid var(--rule-strong); border-radius: 3px; color: var(--ink-soft); }
+
+  /* PLAN B */
+  .planb-hero { border: 1px solid rgba(255,138,61,0.28); border-radius: 6px; background: linear-gradient(165deg, rgba(255,138,61,0.06), var(--bg-card)); padding: 44px 40px; margin-top: 14px; }
+  @media (max-width: 640px){ .planb-hero { padding: 30px 24px; } }
+  .planb-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); margin-bottom: 18px; }
+  .planb-title { font-family: var(--serif); font-weight: 300; font-size: clamp(26px, 3.4vw, 42px); line-height: 1.12; color: var(--ink); margin-bottom: 18px; letter-spacing: -0.02em; }
+  .planb-title em { font-style: italic; color: var(--orange); }
+  .planb-lead { font-size: 16px; color: var(--ink-soft); line-height: 1.6; max-width: 780px; }
+  .planb-lead strong { color: var(--ink); font-weight: 500; }
+  .planb-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-top: 38px; }
+  @media (max-width: 760px){ .planb-stats { grid-template-columns: 1fr 1fr; } }
+  .planb-stat { }
+  .planb-stat .v { font-family: var(--serif); font-size: clamp(28px,3.4vw,38px); color: var(--orange); line-height: 1; margin-bottom: 8px; }
+  .planb-stat .v.green { color: var(--green); }
+  .planb-stat .k { font-size: 13px; color: var(--ink-soft); line-height: 1.4; }
+  .planb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 40px; }
+  @media (max-width: 760px){ .planb-cols { grid-template-columns: 1fr; } }
+  .planb-why { background: var(--bg-card); border: 1px solid var(--rule); border-radius: 4px; padding: 30px 28px; }
+  .planb-why h4 { font-family: var(--serif); font-size: 21px; color: var(--ink); margin-bottom: 18px; }
+  .planb-why ul { list-style: none; }
+  .planb-why li { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; padding: 11px 0 11px 24px; position: relative; border-bottom: 1px solid var(--rule); }
+  .planb-why li:last-child { border-bottom: none; }
+  .planb-why li::before { content: '→'; position: absolute; left: 0; top: 11px; color: var(--orange); font-family: var(--mono); }
+  .planb-why.legal li::before { content: '§'; color: var(--green); font-style: italic; }
+  .thesis-tag { font-family: var(--mono); font-size: 10.5px; color: var(--ink); background: var(--bg-elevate); padding: 2px 7px; border-radius: 3px; }
+
+  /* ROADMAP */
+  .road { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 16px; }
+  @media (max-width: 760px){ .road { grid-template-columns: 1fr; } }
+  .road-card { background: var(--bg-card); border: 1px solid var(--rule); border-radius: 4px; padding: 32px 28px; position: relative; }
+  .road-phase { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); margin-bottom: 14px; }
+  .road-card h4 { font-family: var(--serif); font-size: 24px; color: var(--ink); margin-bottom: 14px; line-height: 1.15; }
+  .road-card p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; }
+  .road-card .mark { font-family: var(--mono); font-size: 38px; color: var(--rule-strong); position: absolute; top: 22px; right: 26px; }
+
+  /* QUOTE */
+  .pull {
+    font-family: var(--serif); font-style: italic; font-weight: 300;
+    font-size: clamp(24px, 3.4vw, 40px); line-height: 1.32; color: var(--ink);
+    border-left: 3px solid var(--orange); padding-left: 30px; max-width: 880px; margin: 0 auto;
+  }
+  .pull em { color: var(--orange); }
+
+  /* COMPLIANCE */
+  .compliance { border: 1px dashed var(--rule-strong); border-radius: 4px; padding: 30px 32px; margin-top: 44px; background: rgba(245,241,234,0.015); }
+  .compliance .ct { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px; }
+  .compliance p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+  .compliance p + p { margin-top: 12px; }
+  .compliance strong { color: var(--ink); font-weight: 500; }
+
+  /* CTA */
+  .cta { padding: 120px 0 110px; text-align: center; position: relative; overflow: hidden; }
+  .cta-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 70vw; height: 70vw; background: radial-gradient(circle, var(--orange-soft) 0%, transparent 55%); filter: blur(50px); pointer-events: none; }
+  .cta-inner { position: relative; z-index: 1; }
+  h2.cta-title { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 5.2vw, 66px); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 26px; }
+  h2.cta-title em { font-style: italic; color: var(--orange); }
+  .cta-sub { font-size: 18px; color: var(--ink-soft); max-width: 600px; margin: 0 auto 46px; line-height: 1.6; }
+  .signature { display: inline-flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 34px; border-top: 1px solid var(--rule); }
+  .sig-name { font-family: var(--serif); font-size: 24px; color: var(--ink); }
+  .sig-role { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-dim); }
+
+  /* FOOTER / SOURCES */
+  .foot { padding: 50px 0 60px; border-top: 1px solid var(--rule); }
+  .foot p { font-size: 12px; color: var(--ink-dim); line-height: 1.6; max-width: 900px; }
+  .foot .ft-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Mobile + acessibilidade: skip da animação — conteúdo sempre visível.
+     Evita que falhas do IntersectionObserver deixem a página em branco no celular. */
+  @media (max-width: 768px) {
+    .reveal { opacity: 1 !important; transform: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1 !important; transform: none !important; }
+  }
+
+  .divider { height: 1px; background: var(--rule); margin: 0; }
+  .em-org { color: var(--orange); }
+  .em-grn { color: var(--green); }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="brand-dot"></span>Pongui</div>
+    <div class="nav-tag">Estratégia de Tráfego · Previdenciário</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="container hero-inner">
+    <div class="hero-kicker reveal">Plano de Captação Digital · 2026</div>
+    <h1 class="hero-title reveal">Um canal <em>previsível</em><br>de novos clientes para<br>o seu escritório.</h1>
+    <p class="hero-sub reveal">Uma estratégia construída sobre dados reais da sua região, do seu público e do mercado — desenhada para transformar R$ 2.000/mês em contratos fechados, sem repetir o erro do público errado.</p>
+    <div class="hero-meta reveal">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Cliente</div>
+        <div class="hero-meta-val">Natália Marques Adv.</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Base</div>
+        <div class="hero-meta-val">Itapetinga · BA</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Meta</div>
+        <div class="hero-meta-val">8+ contratos/mês</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Verba</div>
+        <div class="hero-meta-val">R$ 2.000/mês</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 DIAGNÓSTICO -->
+<section class="block">
+  <div class="container">
+    <div class="sec-num reveal">01 · Diagnóstico</div>
+    <h2 class="sec-title reveal">Onde o seu escritório está <em>hoje</em>.</h2>
+    <p class="sec-lead reveal">Antes de qualquer campanha, alinhamos o ponto de partida. Você já tem estrutura, autoridade e um público real esperando — o que faltou até aqui foi direção, não esforço.</p>
+    <div class="diag-grid">
+      <div class="diag-card reveal">
+        <div class="diag-tag">A frustração que vamos resolver</div>
+        <div class="diag-quote">"Chegou público totalmente oposto do que eu queria."</div>
+        <div class="diag-note">Isso quase nunca é problema de plataforma — é segmentação aberta + criativo genérico + funil sem barreira. Tudo corrigível, e é exatamente o foco deste plano.</div>
+      </div>
+      <div class="diag-card reveal">
+        <div class="diag-tag">A meta que vamos perseguir</div>
+        <div class="diag-quote">"Aumentar o número de contratos fechados, pelo menos 8 contratos mensais."</div>
+        <div class="diag-note">Número concreto e realista para a sua verba e a sua região. Toda a estratégia abaixo é calibrada para chegar lá com folga.</div>
+      </div>
+      <div class="diag-card reveal">
+        <div class="diag-tag">A leitura que você já tem</div>
+        <div class="diag-quote">"Meta e Google, mas pra mim Meta é melhor."</div>
+        <div class="diag-note">Sua intuição está certa — e os dados confirmam. Para o seu público e a sua verba, o Meta é o motor principal. Mostramos o porquê na seção 03.</div>
+      </div>
+      <div class="diag-card reveal">
+        <div class="diag-tag">O que você espera da parceria</div>
+        <div class="diag-quote">"Suporte detalhado, relatórios e métricas semanais ou quinzenais."</div>
+        <div class="diag-note">Transparência total é o nosso padrão. Você acompanha CPL, leads e fechamentos em ritmo quinzenal, com leitura clara do que cada real está gerando.</div>
+      </div>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight reveal">
+        <div class="insight-icon">Ativos prontos</div>
+        <span class="big">04</span>
+        <h4>A loja já existe</h4>
+        <p>Você tem landing page própria, identidade visual, Google Empresas e Instagram ativo. A estrutura está pronta — falta direcionar tráfego qualificado para ela.</p>
+      </div>
+      <div class="insight reveal">
+        <div class="insight-icon">Capacidade comercial</div>
+        <span class="big green">2</span>
+        <h4>Duas advogadas no fechamento</h4>
+        <p>Você e a Dra. Brenda atendendo no WhatsApp dão folga operacional para absorver o volume de leads sem perder qualidade no atendimento.</p>
+      </div>
+      <div class="insight reveal">
+        <div class="insight-icon">Venda simples</div>
+        <span class="big">WhatsApp</span>
+        <h4>Fechamento sem fricção</h4>
+        <p>Para os produtos de entrada, a contratação acontece direto no WhatsApp, sem necessidade de reunião — o que encurta o ciclo e acelera o caixa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 TERRITÓRIO -->
+<section class="block alt">
+  <div class="container">
+    <div class="sec-num reveal">02 · Território</div>
+    <h2 class="sec-title reveal">Seu terreno de jogo: o <em>Sudoeste da Bahia</em>.</h2>
+    <p class="sec-lead reveal">Você atende todo o Brasil — mas com R$ 2.000/mês, anunciar para o país inteiro é diluir a verba e brigar no leilão com bancas que gastam dezenas de milhares por dia. A jogada é <strong>concentrar onde você tem autoridade e o público é abundante</strong>: o raio do DDD 77.</p>
+
+    <div class="table-wrap reveal">
+      <table class="ptable">
+        <thead>
+          <tr><th>Cidade (DDD 77)</th><th>População</th><th>Perfil para captação</th><th>Mercado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="city">Vitória da Conquista</td><td class="num">~396 mil</td><td>3ª maior da Bahia · ~50 mil famílias no Bolsa Família · maior bolsa de público de baixa renda da região</td><td><span class="heat heat-hi">Volume máx.</span></td></tr>
+          <tr><td class="city">Itapetinga <span style="color:var(--orange);font-family:var(--mono);font-size:11px;">· BASE</span></td><td class="num">~68 mil</td><td>Sua sede · autoridade local e presença física · território ~21% rural, ~10% extrema pobreza</td><td><span class="heat heat-hi">Âncora</span></td></tr>
+          <tr><td class="city">Barreiras</td><td class="num">~165 mil</td><td>Polo do agro · forte população rural (segurada especial = salário-maternidade rural)</td><td><span class="heat heat-mid">Rural forte</span></td></tr>
+          <tr><td class="city">Jequié</td><td class="num">~159 mil</td><td>Comércio e serviços · hub de dezenas de cidades menores ao redor</td><td><span class="heat heat-mid">Distribuição</span></td></tr>
+          <tr><td class="city">Bom Jesus da Lapa</td><td class="num">~66 mil</td><td>Ribeirinhos do São Francisco · alta vulnerabilidade · forte base rural informal</td><td><span class="heat heat-mid">Rural forte</span></td></tr>
+          <tr><td class="city">Brumado · Guanambi</td><td class="num">~70 / ~93 mil</td><td>Agricultura familiar + comércio · sindicatos rurais ativos</td><td><span class="heat heat-base">Apoio</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight reveal">
+        <div class="insight-icon">Por que a Bahia primeiro</div>
+        <span class="big">2,47<small style="font-size:18px;"> mi</small></span>
+        <h4>O estado nº 1 do país</h4>
+        <p>A Bahia tem mais famílias no Bolsa Família que qualquer outro estado do Brasil — e o maior contingente de extrema pobreza (11,9% da população). É o público elegível ao seu serviço em escala.</p>
+      </div>
+      <div class="insight reveal">
+        <div class="insight-icon">Autoridade local converte</div>
+        <span class="big green">↓ medo</span>
+        <h4>"Advogada da minha região"</h4>
+        <p>Sua sede física em Itapetinga derruba a principal objeção do lead de internet — o medo de golpe. Saber que o escritório é do mesmo estado é gatilho direto de confiança.</p>
+      </div>
+      <div class="insight reveal">
+        <div class="insight-icon">Leilão barato</div>
+        <span class="big">CPM ↓</span>
+        <h4>Cada real rende mais</h4>
+        <p>Anunciar no interior da Bahia custa uma fração do CPM de capitais do Sul/Sudeste. A mesma verba compra muito mais alcance — e mais leads — quando o leilão é menos disputado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PLATAFORMA -->
+<section class="block">
+  <div class="container">
+    <div class="sec-num reveal">03 · Decisão de plataforma</div>
+    <h2 class="sec-title reveal">Por que <em>100% no Meta</em> — e não 1k + 1k.</h2>
+    <p class="sec-lead reveal">A pergunta era: dividir R$ 1.000 no Google e R$ 1.000 no Meta? A resposta técnica é não. Com R$ 2.000, dividir significa deixar <strong>as duas plataformas abaixo do mínimo de operação</strong> — e o algoritmo nunca sai da fase de aprendizado. Concentrar é o que dá previsibilidade.</p>
+
+    <div class="vs-grid">
+      <div class="vs-card win reveal">
+        <span class="vs-badge">Recomendado</span>
+        <div class="vs-head">100% Meta Ads</div>
+        <div class="vs-tag">≈ R$ 66 / dia · ~R$ 2.000 / mês</div>
+        <ul class="vs-list">
+          <li>Verba suficiente para o algoritmo atingir os ~50 eventos/semana e estabilizar o custo por lead.</li>
+          <li>Capta o público de baixa renda e as mães exatamente onde elas passam o tempo: Instagram e Facebook.</li>
+          <li>Segmentação por comportamento e interesse — a correção precisa do "público oposto" da experiência anterior.</li>
+          <li>CPL estruturalmente mais baixo: gera o volume de leads necessário para 8+ contratos.</li>
+          <li>Espaço para testar vários criativos ao mesmo tempo e achar os vencedores rápido.</li>
+        </ul>
+      </div>
+      <div class="vs-card lose reveal">
+        <div class="vs-head">1k Google + 1k Meta</div>
+        <div class="vs-tag">≈ R$ 33 / dia em cada</div>
+        <ul class="vs-list">
+          <li>No Google, CPC alto do nicho (R$ 5–18) gera pouquíssimos cliques — menos de 1 contrato/mês.</li>
+          <li>No Meta, R$ 33/dia mantém a campanha em suborçamento permanente, sem sair do aprendizado.</li>
+          <li>Custo por lead mais volátil e mais caro nas duas pontas ao mesmo tempo.</li>
+          <li>Verba pulverizada = nenhuma das duas plataformas performa de verdade.</li>
+          <li>Inviável bater a meta de 8 contratos com a verba atual.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sec-lead reveal" style="margin-top:38px;margin-bottom:0;font-size:16px;">O Google entra no <span class="em-org">Mês 3+</span>, com verba incremental e apenas para alta intenção ("advogado salário-maternidade negado", "BPC negado advogado") — quando o caixa gerado pelo Meta permitir um terceiro patamar de investimento, sem tirar do que já funciona.</p>
+  </div>
+</section>
+
+<!-- 04 PLANO A -->
+<section class="block alt">
+  <div class="container">
+    <div class="sec-num reveal">04 · Plano A — Produto de entrada</div>
+    <h2 class="sec-title reveal">Começamos pelo <em>Salário-Maternidade</em>.</h2>
+    <p class="sec-lead reveal">Entre BPC/LOAS (ticket R$ 7.000) e Salário-Maternidade (ticket R$ 2.431,50), o produto de <strong>tração rápida</strong> é o salário-maternidade. Ele tem o público mais fácil de encontrar, a venda mais simples e o INSS mais ágil — gerando caixa logo para depois escalar para causas de ticket maior.</p>
+
+    <div class="prod-card reveal">
+      <div class="prod-head anchor">
+        <span class="prod-tag">Começar aqui</span>
+        <div class="prod-name">Salário-Maternidade <em>como motor de volume</em></div>
+        <div class="prod-sub">Público identificável, gatilho emocional e temporal forte, fechamento direto no WhatsApp.</div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-row">
+          <div class="prod-stat"><div class="k">Ticket médio</div><div class="v org">R$ 2.431</div></div>
+          <div class="prod-stat"><div class="k">Resolução INSS</div><div class="v grn">&lt; 90 dias</div></div>
+          <div class="prod-stat"><div class="k">Fechamento</div><div class="v">WhatsApp</div></div>
+        </div>
+
+        <div class="diag-tag" style="margin-bottom:6px;">Os 3 públicos que vamos atacar</div>
+        <ul class="seg-list">
+          <li>
+            <h5><span class="dot"></span>A desempregada que acha que perdeu o direito</h5>
+            <p>Saiu do emprego antes ou durante a gravidez e não sabe que o "período de graça" mantém a qualidade de segurada por 12 a 36 meses. Público enorme e mal informado — conversão alta.</p>
+          </li>
+          <li>
+            <h5><span class="dot"></span>A trabalhadora rural / segurada especial</h5>
+            <p>Diarista, agricultora familiar, artesã do interior baiano. Tem direito (1 salário mínimo), mas acredita que sem carteira assinada não recebe. Concorrência baixíssima no leilão — o ouro do interior da Bahia.</p>
+          </li>
+          <li>
+            <h5><span class="dot green"></span>A MEI / autônoma que já contribui</h5>
+            <p>Está em dia com o INSS e nem sabe que tem direito ao benefício. Documentação limpa, fechamento rápido, zero atrito.</p>
+          </li>
+        </ul>
+
+        <div class="highlight-box">
+          <div class="hb-tag">★ Ângulo exclusivo — quase ninguém anuncia isso</div>
+          <h4>A gestante que ainda pode garantir o direito</h4>
+          <p>Desde a decisão do STF (ADIs 2.110 e 2.111, incorporada pela IN 188/2025), <strong>caiu a carência de 10 contribuições</strong> para contribuinte individual, facultativa e segurada especial. Na prática: uma gestante que hoje <strong>não contribui</strong> pode se inscrever como segurada facultativa ou contribuinte individual, regularizar a qualidade de segurada antes do parto e passar a ter direito ao benefício.</p>
+          <p>Isso abre um público que nenhum concorrente está captando: <strong>grávidas que ainda dá tempo de orientar</strong>. É um serviço de planejamento previdenciário de gestante — informativo, ético e de altíssima percepção de valor. Transforma "não tenho direito" em "ainda dá tempo de garantir".</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-grid" style="margin-top:34px;">
+      <div class="insight reveal">
+        <div class="insight-icon">Por que não BPC primeiro</div>
+        <span class="big">R$ 405</span>
+        <h4>Filtro de renda severo</h4>
+        <p>O BPC exige renda familiar per capita de até R$ 405,25 (¼ do mínimo de 2026). O critério apertado faz muito lead chegar e ser desqualificado — esforço comercial alto. Ele entra forte no Mês 2, como ticket alto em paralelo, não como porta de entrada.</p>
+      </div>
+      <div class="insight reveal">
+        <div class="insight-icon">Onde começar a anunciar</div>
+        <span class="big green">3</span>
+        <h4>Praças iniciais</h4>
+        <p>Itapetinga + microrregião (autoridade), Vitória da Conquista (volume) e um conjunto de cidades rurais (Barreiras, Bom Jesus da Lapa, Brumado) para o ângulo da segurada especial. Expansão para o Nordeste no Mês 2–3.</p>
+      </div>
+      <div class="insight reveal">
+        <div class="insight-icon">Teste de captação</div>
+        <span class="big">A / B</span>
+        <h4>Formulário vs WhatsApp</h4>
+        <p>Vamos rodar as duas pontas no Meta lado a lado: campanha de <strong>formulário</strong> (você recebe os dados do lead e faz o primeiro contato) e campanha <strong>direto para o WhatsApp</strong> (a conversa já cai no seu número). Os dois funcionam — ficamos com o que trouxer o melhor perfil de contato pra você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CALCULADORA -->
+<section class="block">
+  <div class="container">
+    <div class="sec-num reveal">05 · Projeção</div>
+    <h2 class="sec-title reveal">A conta que leva aos <em>8 contratos</em>.</h2>
+    <p class="sec-lead reveal">Mexa nos controles e veja a projeção em tempo real. Os números abaixo são <strong>conservadores e defensáveis</strong> — partimos de um CPL realista para o nicho na Bahia, não de um cenário otimista. Mesmo assim, a meta é alcançada com folga.</p>
+
+    <div class="calc reveal">
+      <div class="calc-grid">
+        <div class="calc-controls">
+          <div class="calc-field">
+            <div class="calc-field-top">
+              <label>Verba mensal de tráfego</label>
+              <span class="cval" id="v-verba">R$ 2.000</span>
+            </div>
+            <input type="range" id="s-verba" min="1500" max="5000" step="100" value="2000">
+            <div class="calc-hint">Quanto maior a verba, menor o CPL (ganho de escala). Plano A começa em R$ 2.000.</div>
+          </div>
+          <div class="calc-field">
+            <div class="calc-field-top">
+              <label>Conversão lead → contrato</label>
+              <span class="cval" id="v-conv">14%</span>
+            </div>
+            <input type="range" id="s-conv" min="8" max="22" step="1" value="14">
+            <div class="calc-hint">Com atendimento rápido + follow-up ativo, 12–15% é realista no WhatsApp.</div>
+          </div>
+          <div class="calc-field">
+            <div class="calc-field-top">
+              <label>Ticket médio de honorários</label>
+              <span class="cval" id="v-ticket">R$ 2.431</span>
+            </div>
+            <input type="range" id="s-ticket" min="1500" max="7000" step="50" value="2431">
+            <div class="calc-hint">R$ 2.431 = salário-maternidade. Suba para simular o mix com BPC (R$ 7.000) no Mês 2.</div>
+          </div>
+        </div>
+
+        <div class="calc-out">
+          <div class="calc-out-row">
+            <span class="ck">Leads totais / mês</span>
+            <span class="cv org" id="o-leads">62</span>
+          </div>
+          <div class="calc-out-row hero-row">
+            <span class="ck">Contratos fechados / mês</span>
+            <span class="cv" id="o-contratos">8</span>
+          </div>
+          <div class="calc-out-row">
+            <span class="ck">CPL projetado</span>
+            <span class="cv" id="o-cpl">R$ 32</span>
+          </div>
+          <div class="calc-out-row">
+            <span class="ck">Faturamento de honorários</span>
+            <span class="cv org" id="o-fat">R$ 19.448</span>
+          </div>
+          <div class="calc-out-row">
+            <span class="ck">Retorno sobre a verba</span>
+            <span class="cv" id="o-roi">9,7×</span>
+          </div>
+          <div class="calc-disclaimer">Faturamento bruto de honorários projetado, antes de custos operacionais e do honorário da agência. CPL real é confirmado após ~2 semanas de campanha. Projeção, não promessa de resultado.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CRIATIVOS -->
+<section class="block alt">
+  <div class="container">
+    <div class="sec-num reveal">06 · Criativos</div>
+    <h2 class="sec-title reveal">O combustível da campanha: <em>8 criativos novos por mês</em>.</h2>
+    <p class="sec-lead reveal">Tráfego pago no Meta não vive de um vídeo "perfeito" — vive de <strong>volume e variação</strong>. Esse é o ponto onde a sua participação faz a diferença: gravar é simples (a Pongui entrega o roteiro pronto e edita), mas precisa ser constante.</p>
+
+    <div class="crv-grid">
+      <div class="reveal">
+        <div class="crv-number">8<small>criativos novos / mês — o piso (ideal: 8 a 12)</small></div>
+        <div class="fmt-tags">
+          <span>Reels 9:16</span>
+          <span>Talking-head</span>
+          <span>Depoimento / UGC</span>
+          <span>Carrossel educativo</span>
+          <span>Imagem estática</span>
+        </div>
+      </div>
+      <ul class="crv-reasons reveal">
+        <li>
+          <h5>Fadiga de criativo é real</h5>
+          <p>O mesmo anúncio cansa o público em 2–3 semanas: a frequência sobe, o custo por resultado dobra. Renovar é o que mantém o CPL baixo.</p>
+        </li>
+        <li>
+          <h5>Sua audiência é regional (e pequena)</h5>
+          <p>Ao focar no DDD 77, o público é limitado — ele satura mais rápido que uma campanha nacional. Mais criativos = menos saturação.</p>
+        </li>
+        <li>
+          <h5>Cada dor pede um ângulo</h5>
+          <p>Desempregada, rural, MEI, gestante-planejamento: ângulos diferentes, com copy e prova diferentes. Testamos vários para achar os campeões.</p>
+        </li>
+        <li>
+          <h5>O algoritmo precisa de opções</h5>
+          <p>O Meta distribui verba entre criativos e otimiza para os melhores. Sem variação, ele não tem o que otimizar.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 07 PLANO B -->
+<section class="block">
+  <div class="container">
+    <div class="sec-num reveal">07 · Plano B — A jogada fora da curva</div>
+    <h2 class="sec-title reveal">Um nicho que <em>ninguém</em> está olhando.</h2>
+    <p class="sec-lead reveal">Se você estiver aberta a um produto além dos que trouxe, esse é o que mais nos dá resultado hoje — e tem uma vantagem rara: <strong>concorrência quase zero no tráfego pago</strong>. É consumidor com um toque de bancário, honorário no êxito (como você já trabalha) e baixíssima complexidade operacional.</p>
+
+    <div class="planb-hero reveal">
+      <div class="planb-kicker">O produto</div>
+      <div class="planb-title">Revisão de <em>crédito abusivo</em> para quem recebe benefício social.</div>
+      <p class="planb-lead">Entre 2022 e 2023, milhões de beneficiários do Auxílio Brasil / Bolsa Família (e aposentados, pensionistas e quem recebe BPC) foram empurrados para contratos de crédito com <strong>juros abusivos, cartão consignado disfarçado de empréstimo (RMC/RCC) e seguros embutidos sem pedir</strong>. A maioria nem sabe que pagou — e continua pagando — muito mais do que devia. O escritório entra para revisar, recalcular e recuperar.</p>
+
+      <div class="planb-stats">
+        <div class="planb-stat">
+          <div class="v">2,97<span style="font-size:20px;"> mi</span></div>
+          <div class="k">contratos só na Caixa no consignado do Auxílio Brasil (84% do mercado)</div>
+        </div>
+        <div class="planb-stat">
+          <div class="v">R$ 7,6<span style="font-size:20px;"> bi</span></div>
+          <div class="k">liberados nesses contratos — boa parte com cláusulas questionáveis</div>
+        </div>
+        <div class="planb-stat">
+          <div class="v green">10 anos</div>
+          <div class="k">prazo de prescrição (decenal) — o estoque de casos está aberto</div>
+        </div>
+        <div class="planb-stat">
+          <div class="v green">Bahia</div>
+          <div class="k">estado nº 1 em beneficiários — seu público, sua região</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="planb-cols">
+      <div class="planb-why reveal">
+        <h4>Por que é uma boa pedida agora</h4>
+        <ul>
+          <li><strong>Concorrência baixíssima:</strong> previdenciaristas ignoram, e bancaristas raramente rodam tráfego pago para esse público. O leilão está vazio.</li>
+          <li><strong>Casa com o seu público:</strong> é o mesmo perfil de baixa renda do BPC e do salário-maternidade — você já fala a língua dele.</li>
+          <li><strong>Honorário no êxito:</strong> exatamente o modelo que você já usa. Baixa barreira de contratação para o cliente.</li>
+          <li><strong>Operacional leve:</strong> análise documental + tese consolidada. Sem perícia, sem audiência complexa na maioria dos casos.</li>
+          <li><strong>Resultado em ~2 meses:</strong> com campanha segmentada nas regiões certas da Bahia, dá para fechar bons contratos já no segundo mês.</li>
+        </ul>
+      </div>
+      <div class="planb-why legal reveal">
+        <h4>O chão jurídico é sólido</h4>
+        <ul>
+          <li><span class="thesis-tag">RMC / RCC</span> Cartão consignado vendido como empréstimo — abusividade reconhecida; contrato é convertido e recalculado.</li>
+          <li><span class="thesis-tag">Venda casada</span> Seguros embutidos sem livre escolha (STJ, Tema 972).</li>
+          <li><span class="thesis-tag">Juros abusivos</span> Acima da taxa média do Banco Central para a modalidade.</li>
+          <li><span class="thesis-tag">CDC art. 42</span> Devolução em dobro do que foi pago a mais.</li>
+          <li><span class="thesis-tag">Lei 14.181/21</span> Superendividamento e proteção do mínimo existencial.</li>
+          <li><span class="thesis-tag">TJBA</span> Jurisprudência favorável ao consumidor no próprio tribunal da Bahia.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="sec-lead reveal" style="margin-top:38px;margin-bottom:0;font-size:16px;">Na prática, muitos clientes descobrem que <span class="em-grn">já pagaram o empréstimo duas ou três vezes</span> — a dívida é extinta e ainda gera um "troco" (devolução) para o cliente. Para o escritório, é honorário de êxito sobre um proveito que praticamente ninguém está disputando na sua região.</p>
+  </div>
+</section>
+
+<!-- 08 ROADMAP -->
+<section class="block alt">
+  <div class="container">
+    <div class="sec-num reveal">08 · Roadmap</div>
+    <h2 class="sec-title reveal">Como os <em>três primeiros meses</em> se desenham.</h2>
+    <p class="sec-lead reveal">Mês 1 é calibragem — não é o mês do resultado pleno, é o mês em que o algoritmo aprende e o CPL real aparece. A partir daí, é escalar o que funciona.</p>
+
+    <div class="road">
+      <div class="road-card reveal">
+        <span class="mark">01</span>
+        <div class="road-phase">Mês 1 · Calibragem</div>
+        <h4>Lançar e aprender</h4>
+        <p>100% Meta, Salário-Maternidade. Segmentação no DDD 77, testando captação por formulário e por WhatsApp direto, primeiro lote de 8 criativos. Meta: CPL ≤ R$ 45 e ≥ 50 leads. Relatório quinzenal com a leitura de cada métrica.</p>
+      </div>
+      <div class="road-card reveal">
+        <span class="mark">02</span>
+        <div class="road-phase">Mês 2 · Fechamentos</div>
+        <h4>Escalar e diversificar</h4>
+        <p>Cortar o que não converte, escalar os criativos campeões. Abrir BPC/LOAS em paralelo (ticket alto) e, se você topar, ligar o Plano B em regiões selecionadas. Remarketing ativado. Meta dos 8 contratos batendo de forma consistente.</p>
+      </div>
+      <div class="road-card reveal">
+        <span class="mark">03</span>
+        <div class="road-phase">Mês 3+ · Expansão</div>
+        <h4>Multiplicar canais</h4>
+        <p>Com caixa gerado, abrir Google Search para alta intenção (verba incremental) e expandir geografia para o Nordeste. Campanha de Planejamento Previdenciário (ticket R$ 3–5k) para público qualificado, com call de vídeo.</p>
+      </div>
+    </div>
+
+    <div class="compliance reveal">
+      <div class="ct">Compliance · OAB Provimento 205/2021</div>
+      <p>Toda a comunicação é construída dentro das regras de publicidade da advocacia: <strong>conteúdo informativo e educativo</strong>, identificação com nome e número da OAB, sem promessa de resultado, sem captação mercantilizada, sem divulgação de valores ou casos específicos. Nada de "ganhe seu benefício garantido" — e sim "entenda se você tem direito".</p>
+      <p>No Plano B, o cuidado é o mesmo: abordagem informativa sobre direitos do consumidor, sem linguagem sensacionalista e sem qualquer prática que possa ser lida como advocacia predatória. Cada criativo passa por checagem antes de subir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<section class="block">
+  <div class="container-narrow" style="text-align:center;">
+    <p class="pull reveal">O que faltou nunca foi público — foi <em>direção</em>. A partir de agora, cada real tem um destino, cada campanha tem uma leitura, e cada mês tem uma meta clara.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-glow"></div>
+  <div class="container-narrow cta-inner">
+    <h2 class="cta-title reveal">Pronta para fechar <em>no mínimo 8 contratos</em>?</h2>
+    <p class="cta-sub reveal">Essa é a leitura completa do seu cenário, da sua região e dos caminhos possíveis. Agora é com você: a estratégia fez sentido? Sentiu segurança no plano? Seguimos com o <strong style="color:var(--ink);font-weight:500;">Plano A</strong>, ou quer somar o <strong style="color:var(--ink);font-weight:500;">Plano B</strong> desde já? Me conta o que achou — e a gente já alinha o primeiro lançamento.</p>
+    <div class="signature reveal">
+      <div class="sig-name">Daniel Padilha</div>
+      <div class="sig-role">CEO · Pongui Marketing Jurídico</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER SOURCES -->
+<footer class="foot">
+  <div class="container">
+    <div class="ft-tag">Metodologia & fontes</div>
+    <p>Estudo construído com base em: IBGE (população e perfil socioeconômico do DDD 77); Governo Federal / MDS e Secom (Bolsa Família — Bahia como estado nº 1, ~2,47 mi de famílias; Vitória da Conquista ~50 mil; IBGE/SIS extrema pobreza 11,9%); STF (ADIs 2.110/2.111) e IN INSS 188/2025 (fim da carência do salário-maternidade); CAIXA/Poder360 e MDS (consignado Auxílio Brasil: 2,97 mi de clientes, R$ 7,6 bi, suspensão em 2023); Idec, DPU e Dieese (abusividade e superendividamento); CDC (Lei 8.078/90, art. 6º III e art. 42), Lei do Superendividamento (14.181/2021), STJ (Súmula 297, Tema 972) e jurisprudência do TJBA (revisional de RMC). Benchmarks de CPL/CAC e práticas de mídia paga referem-se ao nicho jurídico-previdenciário no Brasil em 2025–2026. Projeções financeiras são estimativas a validar em campanha, não promessa de resultado. Publicidade em conformidade com o Provimento 205/2021 da OAB.</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal — com safety net pra mobile
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    function showAll(){ els.forEach(function(e){ e.classList.add('in'); }); }
+    try {
+      if (!('IntersectionObserver' in window)) { showAll(); return; }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function(e){ io.observe(e); });
+    } catch (err) { showAll(); }
+    // Safety net: força visibilidade após 1.5s caso o observer não dispare
+    setTimeout(showAll, 1500);
+  })();
+
+  // Calculator
+  (function(){
+    var sVerba = document.getElementById('s-verba');
+    var sConv  = document.getElementById('s-conv');
+    var sTicket= document.getElementById('s-ticket');
+    var vVerba = document.getElementById('v-verba');
+    var vConv  = document.getElementById('v-conv');
+    var vTicket= document.getElementById('v-ticket');
+    var oLeads = document.getElementById('o-leads');
+    var oContr = document.getElementById('o-contratos');
+    var oCpl   = document.getElementById('o-cpl');
+    var oFat   = document.getElementById('o-fat');
+    var oRoi   = document.getElementById('o-roi');
+
+    function brl(n){ return 'R$ ' + Math.round(n).toLocaleString('pt-BR'); }
+
+    function cplFor(verba){
+      // CPL escalonado: ~R$32 a 2k, cai com escala, piso R$20
+      var cpl = 40 - (verba/250);
+      if (cpl < 20) cpl = 20;
+      if (cpl > 40) cpl = 40;
+      return cpl;
+    }
+
+    function update(){
+      var verba = parseInt(sVerba.value,10);
+      var conv  = parseInt(sConv.value,10);
+      var ticket= parseInt(sTicket.value,10);
+
+      vVerba.textContent = brl(verba);
+      vConv.textContent  = conv + '%';
+      vTicket.textContent= brl(ticket);
+
+      var cpl = cplFor(verba);
+      var leads = verba / cpl;
+      var contratos = leads * (conv/100);
+      var contratosR = Math.floor(contratos);
+      var fat = contratosR * ticket;
+      var roi = verba > 0 ? (fat / verba) : 0;
+
+      oLeads.textContent = Math.round(leads);
+      oContr.textContent = contratosR;
+      oCpl.textContent   = brl(cpl);
+      oFat.textContent   = brl(fat);
+      oRoi.textContent   = (roi).toFixed(1).replace('.',',') + '×';
+    }
+
+    [sVerba, sConv, sTicket].forEach(function(s){ s.addEventListener('input', update); });
+    update();
+  })();
+</script>
+
+</body>
+</html>
